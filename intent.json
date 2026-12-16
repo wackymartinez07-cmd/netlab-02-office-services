@@ -1,0 +1,9 @@
+{
+  "site_cidr": "10.2.0.0/16",
+  "lan_ids": [
+    10
+  ],
+  "wan_count": 0,
+  "exclude_through": 20,
+  "dns_name": "intranet.office.test"
+}

@@ -1,0 +1,336 @@
+{
+  "lab": "netlab-02-office-services",
+  "packetTracer": "9.0.1.0858",
+  "sha256": {
+    "build/plan.json": "7cacc843b0ebee7176ff2c70084da20faa411498ec9b3a9f37760ce4e9297603",
+    "lab.pkt": "489d9bfbaf510c95d9762dd706d994250e0b96856c7c182cd82bda6c3cb2c6ea",
+    "evidence/topology.png": "febd971fd791bfaaf90a6da8419895a48cedcdaa21a2352af3b6fc9a725ce006"
+  },
+  "packetBytes": 60323,
+  "devices": 5,
+  "links": 4,
+  "offline": {
+    "negativeTestsPassed": 6,
+    "secondBuildChanged": 0,
+    "validatorErrors": 0,
+    "validatorWarnings": 0
+  },
+  "checks": [
+    {
+      "phase": "baseline",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 5,
+        "links": 4,
+        "implicitPowerDevices": 1,
+        "matchedPortPairs": 4,
+        "addressDifferences": [
+          {
+            "device": "PC1",
+            "interface": "FastEthernet0",
+            "planned": "10.2.10.11",
+            "actual": "10.2.10.22"
+          },
+          {
+            "device": "PC2",
+            "interface": "FastEthernet0",
+            "planned": "10.2.10.12",
+            "actual": "10.2.10.21"
+          }
+        ],
+        "unnumbered": [],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "DHCP lease",
+      "source": "PC1",
+      "destination": "R1",
+      "expectation": "distinct .21–.254, /24, router .1, DNS .10; confirmed against bindings",
+      "actual": {
+        "ip": "10.2.10.22",
+        "gateway": "10.2.10.1",
+        "dns": "10.2.10.10",
+        "mask": "255.255.255.0",
+        "dhcp": "10.2.10.1",
+        "bindingSource": "pt_read_dhcp_leases"
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "renewal",
+      "source": "PC1",
+      "destination": "R1",
+      "expectation": "ipconfig /renew supplies a valid address and options",
+      "actual": [
+        "IP Address......................: 10.2.10.22",
+        "Subnet Mask.....................: 255.255.255.0",
+        "Default Gateway.................: 10.2.10.1",
+        "DNS Server......................: 10.2.10.10"
+      ],
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "DNS A",
+      "source": "PC1",
+      "destination": "intranet.office.test",
+      "expectation": "resolve to 10.2.10.10",
+      "actual": [
+        "Address:  10.2.10.10",
+        "Name:   intranet.office.test",
+        "Address:   10.2.10.10"
+      ],
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://intranet.office.test",
+      "expectation": "retrieve netlab-02-SRV1",
+      "actual": {
+        "url": "http://intranet.office.test",
+        "text": "netlab-02-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "DHCP lease",
+      "source": "PC2",
+      "destination": "R1",
+      "expectation": "distinct .21–.254, /24, router .1, DNS .10; confirmed against bindings",
+      "actual": {
+        "ip": "10.2.10.21",
+        "gateway": "10.2.10.1",
+        "dns": "10.2.10.10",
+        "mask": "255.255.255.0",
+        "dhcp": "10.2.10.1",
+        "bindingSource": "pt_read_dhcp_leases"
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "DNS A",
+      "source": "PC2",
+      "destination": "intranet.office.test",
+      "expectation": "resolve to 10.2.10.10",
+      "actual": [
+        "Address:  10.2.10.10",
+        "Name:   intranet.office.test",
+        "Address:   10.2.10.10"
+      ],
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "HTTP",
+      "source": "PC2",
+      "destination": "http://intranet.office.test",
+      "expectation": "retrieve netlab-02-SRV1",
+      "actual": {
+        "url": "http://intranet.office.test",
+        "text": "netlab-02-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "selected routes",
+      "source": "R1",
+      "destination": "IPv4 RIB",
+      "expectation": [
+        {
+          "prefix": "10.2.10.0/24",
+          "protocol": "C"
+        }
+      ],
+      "actual": [
+        {
+          "prefix": "10.2.10.0/24",
+          "protocol": "C",
+          "protocol_name": "connected",
+          "next_hop": null,
+          "interface": "GigabitEthernet0/0",
+          "admin_distance": 0,
+          "metric": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "startup configuration",
+      "source": "IOS",
+      "destination": "NVRAM",
+      "expectation": "all routers and switches confirm write memory",
+      "actual": [
+        [
+          "R1",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW1",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 5,
+        "links": 4,
+        "implicitPowerDevices": 1,
+        "matchedPortPairs": 4,
+        "addressDifferences": [
+          {
+            "device": "PC1",
+            "interface": "FastEthernet0",
+            "planned": "10.2.10.11",
+            "actual": "10.2.10.21"
+          },
+          {
+            "device": "PC2",
+            "interface": "FastEthernet0",
+            "planned": "10.2.10.12",
+            "actual": "10.2.10.22"
+          }
+        ],
+        "unnumbered": [],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "DHCP lease",
+      "source": "PC1",
+      "destination": "R1",
+      "expectation": "distinct .21–.254, /24, router .1, DNS .10; confirmed against bindings",
+      "actual": {
+        "ip": "10.2.10.21",
+        "gateway": "10.2.10.1",
+        "dns": "10.2.10.10",
+        "mask": "255.255.255.0",
+        "dhcp": "10.2.10.1",
+        "bindingSource": "pt_read_dhcp_leases"
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "DNS A",
+      "source": "PC1",
+      "destination": "intranet.office.test",
+      "expectation": "resolve to 10.2.10.10",
+      "actual": [
+        "Address:  10.2.10.10",
+        "Name:   intranet.office.test",
+        "Address:   10.2.10.10"
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://intranet.office.test",
+      "expectation": "retrieve netlab-02-SRV1",
+      "actual": {
+        "url": "http://intranet.office.test",
+        "text": "netlab-02-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "DHCP lease",
+      "source": "PC2",
+      "destination": "R1",
+      "expectation": "distinct .21–.254, /24, router .1, DNS .10; confirmed against bindings",
+      "actual": {
+        "ip": "10.2.10.22",
+        "gateway": "10.2.10.1",
+        "dns": "10.2.10.10",
+        "mask": "255.255.255.0",
+        "dhcp": "10.2.10.1",
+        "bindingSource": "pt_read_dhcp_leases"
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "DNS A",
+      "source": "PC2",
+      "destination": "intranet.office.test",
+      "expectation": "resolve to 10.2.10.10",
+      "actual": [
+        "Address:  10.2.10.10",
+        "Name:   intranet.office.test",
+        "Address:   10.2.10.10"
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "HTTP",
+      "source": "PC2",
+      "destination": "http://intranet.office.test",
+      "expectation": "retrieve netlab-02-SRV1",
+      "actual": {
+        "url": "http://intranet.office.test",
+        "text": "netlab-02-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "selected routes",
+      "source": "R1",
+      "destination": "IPv4 RIB",
+      "expectation": [
+        {
+          "prefix": "10.2.10.0/24",
+          "protocol": "C"
+        }
+      ],
+      "actual": [
+        {
+          "prefix": "10.2.10.0/24",
+          "protocol": "C",
+          "protocol_name": "connected",
+          "next_hop": null,
+          "interface": "GigabitEthernet0/0",
+          "admin_distance": 0,
+          "metric": 0
+        }
+      ],
+      "pass": true
+    }
+  ]
+}
