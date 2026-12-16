@@ -1,0 +1,45 @@
+{
+  "description": "02   /   Office services | Two desks by nine\n\nTwo colleagues arrive for orientation. Both workstations need a lease, a route and a working intranet name before the first meeting.\n\nNew desks should reach the office intranet without a technician entering IP settings. R1 leases addresses on one untagged LAN, reserving .1 through .20 for infrastructure. SRV1 answers DNS and serves the intranet.\n\nTest: Compare both clients with the router bindings; do not require a particular lease order. On reopening, advance time until two leases exist before running the probes. The first read here showed two unaddressed clients; another convergence cycle produced both bindings without reconfiguring either client. If the lease API is unavailable, run pt_cli on R1 with [\"enable\",\"show ip dhcp binding\"] and compare against ipconfig /all.\n\nExpected: PC1 renewed 10.2.10.22 and PC2 held 10.2.10.21. Both received gateway .1 and DNS .10, resolved intranet.office.test and loaded netlab-02-SRV1. After reopening, both clients leased addresses again and the order reversed.",
+  "notes": [
+    {
+      "x": 42,
+      "y": 38,
+      "text": "<table width=\"355\" cellspacing=\"0\" cellpadding=\"11\"><tr><td bgcolor=\"#142D48\" align=\"left\"><span style=\"font-size:12px;color:#77E0CD;font-weight:bold;\">FIELD LAB   /   02     OFFICE SERVICES</span><br><span style=\"font-size:22px;color:#FFFFFF;font-weight:bold;\">Two desks by nine</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"left\"><span style=\"font-size:14px;color:#162F49;\">Two new hires start this morning. Neither<br>desk has an IP address. Their first stop<br>is the local intranet.</span></td></tr><tr><td bgcolor=\"#E4EFFB\" align=\"left\"><span style=\"font-size:12px;color:#135A97;font-weight:bold;\">TRY IT</span><br><span style=\"font-size:14px;color:#162F49;\">Renew PC1, then open the intranet by name<br>on both PCs. Check for two different<br>leases.</span></td></tr></table>"
+    },
+    {
+      "x": 1516,
+      "y": 38,
+      "text": "<table width=\"354\" cellspacing=\"2\" cellpadding=\"8\"><tr><td bgcolor=\"#142D48\" colspan=\"3\" align=\"left\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">ONBOARDING   /   THREE CHECKS</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">PCs</span></td><td bgcolor=\"#E4EFFB\" align=\"center\"><span style=\"font-size:13px;color:#135A97;font-weight:bold;\">1   DHCP   →</span></td><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">R1</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">PCs</span></td><td bgcolor=\"#EFEAFF\" align=\"center\"><span style=\"font-size:13px;color:#564794;font-weight:bold;\">2   DNS   →</span></td><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">SRV1</span></td></tr><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">PCs</span></td><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#026C67;font-weight:bold;\">3   HTTP   →</span></td><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">SRV1</span></td></tr><tr><td bgcolor=\"#F0F5FA\" colspan=\"3\" align=\"left\"><span style=\"font-size:13px;color:#405B73;\">intranet.office.test → 10.2.10.10<br>A lease alone is not a working service.</span></td></tr></table>"
+    },
+    {
+      "x": 995,
+      "y": 51,
+      "text": "<table width=\"285\" cellspacing=\"0\" cellpadding=\"7\"><tr><td bgcolor=\"#E4EFFB\" align=\"left\"><span style=\"font-size:14px;color:#135A97;font-weight:bold;\">R1   /   DHCP and gateway</span><br><span style=\"font-size:13px;color:#162F49;\">10.2.10.1   ·   .1 through .20 reserved</span></td></tr></table>"
+    },
+    {
+      "x": 642,
+      "y": 174,
+      "text": "<table width=\"250\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#F0F5FA\" align=\"center\"><span style=\"font-size:13px;color:#142D48;font-weight:bold;\">10.2.10.0/24   /   untagged LAN</span></td></tr></table>"
+    },
+    {
+      "x": 999,
+      "y": 230,
+      "text": "<table width=\"268\" cellspacing=\"0\" cellpadding=\"7\"><tr><td bgcolor=\"#EFEAFF\" align=\"left\"><span style=\"font-size:14px;color:#564794;font-weight:bold;\">SW1   /   Single access LAN</span><br><span style=\"font-size:13px;color:#162F49;\">G0/1 to R1   ·   F0/3 to server</span></td></tr></table>"
+    },
+    {
+      "x": 279,
+      "y": 600,
+      "text": "<table width=\"275\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#135A97\" align=\"center\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">Desk 01   /   DHCP client</span></td></tr><tr><td bgcolor=\"#E4EFFB\" align=\"center\"><span style=\"font-size:13px;color:#162F49;\">Dynamic .21–.254   ·   SW1 F0/1</span></td></tr></table>"
+    },
+    {
+      "x": 794,
+      "y": 600,
+      "text": "<table width=\"275\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#135A97\" align=\"center\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">Desk 02   /   DHCP client</span></td></tr><tr><td bgcolor=\"#E4EFFB\" align=\"center\"><span style=\"font-size:13px;color:#162F49;\">Dynamic .21–.254   ·   SW1 F0/2</span></td></tr></table>"
+    },
+    {
+      "x": 1309,
+      "y": 600,
+      "text": "<table width=\"275\" cellspacing=\"0\" cellpadding=\"6\"><tr><td bgcolor=\"#026C67\" align=\"center\"><span style=\"font-size:14px;color:#FFFFFF;font-weight:bold;\">Intranet   /   DNS + HTTP</span></td></tr><tr><td bgcolor=\"#DEF5EC\" align=\"center\"><span style=\"font-size:13px;color:#162F49;\">10.2.10.10/24   ·   SW1 F0/3</span></td></tr></table>"
+    }
+  ]
+}

@@ -78,6 +78,12 @@ pt_read_routes {"device":"R1"}
 
 Compare both clients with the router bindings; do not require a particular lease order. On reopening, advance time until two leases exist before running the probes. The first read here showed two unaddressed clients; another convergence cycle produced both bindings without reconfiguring either client. If the lease API is unavailable, run `pt_cli` on R1 with `["enable","show ip dhcp binding"]` and compare against `ipconfig /all`.
 
+### Rebuild the editable diagram
+
+The saved project already includes the new-hire story and DHCP → DNS → HTTP sequence. On a **fresh deployment only**, load [presentation.json](presentation.json). Pass its `description` to `pt_project_metadata`, then pass each object in `notes` directly to `pt_add_note` in order. Keep the HTML intact. Update labels and probes if you change the address plan; the desk cards intentionally show the dynamic range rather than fixed leases.
+
+Layout inspiration: [campus service and workstation roles](https://github.com/CodeNinja585/campus-intervlan-network/blob/HEAD/artifacts/topology/Network_Topology.png).
+
 ### Persistence and scope
 
 After all normal checks pass, call `pt_cli` with `commands=["enable","write memory"]` on R1, SW1. Require IOS confirmation. Save with `pt_save_project(filename="lab.pkt", directory=<new absolute directory>, overwrite=false)`, check its nonzero size, then `pt_open_project(path=<absolute saved file>)`. Advance time, repeat the inventory and normal probes without setup, and capture `pt_screenshot(filename="netlab-02-office-services")`. Verify project identity before restoring the clean baseline.
